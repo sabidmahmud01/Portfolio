@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <title>Sabid Mahmud — Software Developer</title>
+  <meta name="description" content="Software developer and computer science student in San Marcos, Texas. Explore my work in event technology, multiplayer games, and data visualization.">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="mines.css">
+  <script src="vendor/jsQR.js" defer></script>
+  <script src="tickets.js" defer></script>
+  <script src="mines.js" defer></script>
+  <script src="demos.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="sculpture.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.14c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.26.73-1.55-2.57-.3-5.27-1.28-5.27-5.7 0-1.26.45-2.3 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.8 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.12 3.06a4.46 4.46 0 0 1 1.18 3.1c0 4.43-2.7 5.4-5.28 5.69.41.36.78 1.06.78 2.14v3.19c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM5 9h3v10H5zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9h3v1.4c.6-1 1.6-1.7 3.1-1.7 3 0 3.5 2 3.5 4.6V19h-3v-5c0-1.2-.1-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V19h-3z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+  </svg>
+  <main>
+    <section class="hero" id="home">
+      <header class="wrap">
+        <a href="#home" aria-label="Sabid Mahmud home"><img src="mark.svg" width="56" height="32" alt="SM"></a>
+        <nav id="navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+        <a class="pill outline" href="#contact">Let's talk <svg><use href="#mail"/></svg></a>
+        <button id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+      </header>
+
+      <div class="stage wrap">
+        <div class="intro">
+          <p class="label"><i></i>Software developer</p>
+          <h1>Sabid<br>Mahmud<span>.</span></h1>
+          <p class="lead">I build tools that simplify everyday tasks, from campus event check-ins to IT workflows.</p>
+          <div class="actions">
+            <a href="#work" class="pill primary">View work</a>
+            <a href="https://github.com/sabidmahmud01" aria-label="GitHub profile"><svg><use href="#github"/></svg></a>
+            <a href="https://linkedin.com/in/sabid-mahmud-b49a9b331" aria-label="LinkedIn profile"><svg><use href="#linkedin"/></svg></a>
+          </div>
+        </div>
+        <div class="art">
+          <canvas id="knot" tabindex="0" aria-label="Iridescent 3D knot. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+          <div class="controls" hidden>
+            <span><svg viewBox="0 0 24 24"><path d="M7 8c-3 .9-5 2.2-5 4 0 2.6 4.5 4.5 10 4.5S22 14.6 22 12c0-1.8-2-3.1-5-4M12 3v9m-3 2 3 2.5L9 19"/></svg>Drag to rotate</span>
+            <div class="finishes" role="group" aria-label="Sculpture finish">
+              <button aria-label="Iris" aria-pressed="true"></button>
+              <button aria-label="Silver" aria-pressed="false"></button>
+              <button aria-label="Sunset" aria-pressed="false"></button>
+            </div>
+            <button id="motion" aria-label="Pause animation"></button>
+          </div>
+        </div>
+      </div>
+      <div class="meta wrap">
+        <a href="#work"><span class="mouse"></span>Scroll to explore</a>
+        <span><svg><use href="#globe"/></svg>San Marcos, TX <time></time></span>
+      </div>
+    </section>
+
+    <section id="work" class="wrap block">
+      <h2>Selected work<span>.</span></h2>
+      <div class="projects">
+        <article>
+          <div class="preview checkin">
+            <div class="pass" aria-hidden="true"><b>BSA <small>EVENT PASS</small></b><canvas class="qr"></canvas><strong>Admission verified</strong></div>
+            <button data-demo="checkin"><span>Scan a ticket</span></button>
+          </div>
+          <p class="label">Next.js · JavaScript</p>
+          <h3>Event check-in</h3>
+          <p>I built a QR scanner to verify paid registration at Bangladesh Student Association events serving about 200 people.</p>
+          <button data-story="checkin">How it works</button>
+        </article>
+        <article>
+          <div class="preview mines">
+            <div class="board" aria-hidden="true"></div>
+            <button data-demo="mines"><span>Try the mines</span></button>
+          </div>
+          <p class="label">TypeScript · Colyseus · React Three Fiber</p>
+          <h3>Polar Winds · Hidden mines</h3>
+          <p>At Nexus Games, I worked on a co-op mechanic where only your teammates can see the mines you’ll trigger. I helped build the blast, penalty and recovery rules.</p>
+          <button data-story="mines">How it works</button>
+        </article>
+        <article>
+          <div class="preview budget">
+            <div class="chart" aria-hidden="true"><small>PROJECTS BY PHASE</small><div></div><div></div><div></div><div></div></div>
+            <button data-demo="budget"><span>Explore budgets</span></button>
+          </div>
+          <p class="label">Power BI · SQL · DAX</p>
+          <h3>Capital project dashboard</h3>
+          <p>I designed a dashboard for campus leaders to explore project phases and see how much of a department’s budget remains.</p>
+          <button data-story="budget">How it works</button>
+        </article>
+        <article>
+          <div class="preview match">
+            <div class="document" aria-hidden="true"></div><div class="document" aria-hidden="true"></div>
+            <button data-demo="match"><span>Compare skills</span></button>
+          </div>
+          <p class="label">Python · FastAPI · Sentence Transformers</p>
+          <h3>AI résumé analyzer</h3>
+          <p>I built an API that compares a résumé with a job description and flags skills the applicant may want to address.</p>
+          <button data-story="match">How it works</button>
+        </article>
+      </div>
+    </section>
+    <section id="experience" class="wrap block">
+      <h2>Experience<span>.</span></h2>
+      <div class="row"><h3>Texas State University</h3><div><b>Facilities IT student worker</b><p>I troubleshoot hardware and software for campus staff and build reports from facilities data.</p></div><small>Current</small></div>
+      <div class="row"><h3>Nexus Games</h3><div><b>Game development &amp; testing intern</b><p>I connected 3D gameplay to real-time server events and debugged differences between players’ views.</p></div><small>Jun – Aug 2026</small></div>
+      <div class="row"><h3>Extern × PwC × C4YJ</h3><div><b>Data analytics extern</b><p>I used Python to compare staff and youth perceptions of safety across 85 juvenile justice facilities.</p></div><small>Jun – Aug 2026</small></div>
+    </section>
+    <section id="about" class="wrap block">
+      <h2>About me<span>.</span></h2>
+      <div><p>I’m Sabid, a computer science student at Texas State University in San Marcos. A lot of my projects start with a task I’ve had to do by hand.</p>
+      <p>As secretary of the Bangladesh Student Association, I help run event registration. When we needed a fair way to distribute limited meals, I built a check-in tool our volunteers could use with a phone.</p>
+      <p>These days I’m exploring how to bring that same approach to the reports and workflows I use in Facilities IT.</p></div>
+    </section>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Let’s talk<span>.</span></h2>
+        <a href="mailto:sabidmahmud01@gmail.com">sabidmahmud01@gmail.com</a>
+        <div class="bottom"><a href="#home"><img src="mark.svg" width="48" height="28" alt="Back to top"></a><a href="https://github.com/sabidmahmud01">GitHub</a><a href="https://linkedin.com/in/sabid-mahmud-b49a9b331">LinkedIn</a></div>
+      </div>
+    </footer>
+  </main>
+  <!-- Templates are inert until a visitor opens the corresponding demo. -->
+  <template id="checkin">
+    <div class="split">
+      <div class="ticket-stage checkin">
+        <div class="sample-pass">
+          <b>BSA <small>Sample pass</small></b>
+          <canvas aria-label="Sample QR code"></canvas>
+          <strong></strong>
+        </div>
+      </div>
+      <div class="tools">
+        <label>Sample ticket
+          <select>
+            <option>Alex Rivera</option>
+            <option>Mina Roy</option>
+            <option>Unknown guest</option>
+          </select>
+        </label>
+        <button class="run">Scan QR code</button>
+        <p class="feedback" role="status">Read the displayed ticket, then scan it again to check for duplicates.</p>
+        <p class="hint">Fictional registrations. The scanner reads the picture here without using your camera.</p>
+      </div>
+    </div>
+  </template>
+
+  <template id="mines">
+    <div class="mine-lab">
+      <div>
+        <div class="board-stats"><span>Team penalty</span><output>0 pts</output></div>
+        <div class="game" role="group" aria-label="Trail board. Use arrow keys or tap a neighboring dot."></div>
+      </div>
+      <div class="mine-tools">
+        <p>You paint a trail as you move. Your teammates can see the mines that are hidden from you. Step on one and it goes off.</p>
+        <div class="views" role="group" aria-label="Control a player">
+          <button>Orange</button><button>White</button><button>Blue</button>
+        </div>
+        <p class="hint">Move with WASD, arrow keys or a neighboring dot. Switch colors to warn or rescue a teammate.</p>
+        <div class="cue">
+          <p class="feedback" role="status"></p>
+          <button class="next-move"></button>
+        </div>
+      </div>
+    </div>
+    <p class="hint mine-caption">Solo feature demo · Square mines clear a 3 × 3 area. Striped mines clear a row or column. A blast can trigger one extra mine.</p>
+  </template>
+
+  <template id="budget">
+    <div class="filters">
+      <label>Department<select><option value="">All departments</option></select></label>
+      <label>Phase<select><option value="">All phases</option></select></label>
+    </div>
+    <section class="totals" aria-live="polite">
+      <small></small><strong></strong>
+      <div class="track"><div></div></div>
+      <div class="legend"><span></span><span></span></div>
+    </section>
+    <div class="rows"></div>
+    <p class="hint">Fictional projects and dollar amounts. Select a department and phase to see which projects contribute to the totals.</p>
+  </template>
+
+  <template id="match">
+    <p class="hint">Edit either example to compare skill keywords locally. This demo uses a fixed vocabulary. The original Python service also compares meaning with MiniLM.</p>
+    <div class="filters">
+      <label>Résumé excerpt<textarea rows="4" maxlength="1500" spellcheck="false" autocomplete="off">I build reporting tools with Python, SQL and Excel.</textarea></label>
+      <label>Job description<textarea rows="4" maxlength="1500" spellcheck="false" autocomplete="off">We use Python, SQL, Power BI and Git to deliver dashboards.</textarea></label>
+    </div>
+    <section class="coverage" aria-live="polite"><strong></strong><div></div></section>
+    <details><summary>Recognized skills</summary><p class="hint"></p></details>
+  </template>
+
+  <dialog aria-labelledby="storyTitle">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <p class="label">Inside the project</p>
+    <h3 id="storyTitle"></h3>
+    <div id="demo"></div>
+    <div id="storyBody"></div>
+    <div class="switches">
+      <button id="switchMode"></button>
+      <button id="resetDemo">Reset demo</button>
+    </div>
+  </dialog>
+</body>
+</html>

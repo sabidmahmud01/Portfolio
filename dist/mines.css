@@ -1,0 +1,141 @@
+/* The cover and playable board use the same nodes and trail renderer. */
+.preview.mines {
+  background: radial-gradient(ellipse at 55% 30%, #31354c, #181b2a 57%, #101322);
+}
+.board, .game {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  aspect-ratio: 1;
+  border-radius: 6%;
+  padding: 3%;
+  background: radial-gradient(ellipse at 45% 32%, #222842, #101223 82%);
+  border: 1px solid #ffffff20;
+  box-shadow: inset 0 1px 1px #ffffff16;
+}
+.board {
+  width: 58%;
+  transform: perspective(115cqw) rotateX(41deg) rotateZ(-26deg);
+  box-shadow: 0 1.8cqw #101124, 0 2cqw #444965, -2cqw 6cqw 7cqw #040412af;
+}
+[data-color="RED"] { --hue: #ff982e; }
+[data-color="BLUE"] { --hue: #60a5ff; }
+[data-color="GREEN"] { --hue: #f8faff; }
+.node {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 24%;
+}
+button.node:hover { background: #ffffff18; }
+.dot, .charge, .node b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--hue, #616889);
+}
+.node[data-color=""] { --hue: #59617e; }
+.node::before, .node::after {
+  position: absolute;
+  content: '';
+  border-radius: 40px;
+  background: var(--hue);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--hue) 58%, transparent);
+}
+.node.across::before { width: 102%; height: 12%; left: 49%; }
+.node.down::after { height: 102%; width: 12%; top: 49%; }
+.node b {
+  z-index: 3;
+  width: 55%;
+  font: 800 29cqw/1 Manrope, sans-serif;
+  font-style: normal;
+  color: #0a1020;
+  background: radial-gradient(circle at 35% 16%, white -50%, var(--hue) 62%);
+  box-shadow: 0 2px 0 #060711aa, 0 0 14px color-mix(in srgb, var(--hue) 50%, transparent);
+}
+.node b.active { outline: 2px solid var(--accent); outline-offset: 3px; }
+.node .charge {
+  z-index: 2;
+  width: 59%;
+  border: 2px solid var(--hue);
+  border-radius: 28%;
+  background: #171725;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--hue) 40%, transparent);
+}
+.charge::before {
+  content: '';
+  width: 47%;
+  aspect-ratio: 1;
+  background: var(--hue);
+  border-radius: 12%;
+}
+.charge.horizontal::before { width: 80%; height: 25%; aspect-ratio: auto; }
+.charge.vertical::before { width: 25%; height: 80%; aspect-ratio: auto; }
+.charge.spent { border-style: dashed; width: 74%; border-radius: 50%; }
+.charge.spent::before { clip-path: polygon(0 15%,15% 0,50% 35%,85% 0,100% 15%,65% 50%,100% 85%,85% 100%,50% 65%,15% 100%,0 85%,35% 50%); width: 55%; height: 55%; }
+.node:has(b:not(:empty)) .charge { width: 92%; }
+.node b:empty, .node .charge[data-color=""] { display: none; }
+
+dialog.interactive:has(.mine-lab) { width: 860px; }
+.mine-lab {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+}
+.board-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: .95rem;
+  color: #c7c7d7;
+}
+.board-stats output { color: #9fefcf; font-weight: 750; }
+.board-stats .loss { color: #ff9e88; }
+.mine-tools { display: grid; gap: 16px; }
+.views { display: flex; gap: 7px; }
+.views button {
+  flex: 1;
+  padding: 10px 0;
+  font-weight: 700;
+  color: var(--hue);
+  background: #0d0d14;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+}
+.views button:hover { border-color: var(--hue); }
+.views [aria-pressed="true"] { background: var(--hue); color: #101121; }
+.cue {
+  padding: 16px;
+  background: #ffffff07;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.cue .feedback { min-height: 4.5em; font-size: .95rem; }
+.next-move {
+  width: 100%;
+  margin-top: 14px;
+  font-size: .95rem;
+  font-weight: 750;
+  padding: 12px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: #11111a;
+}
+.next-move:hover { color: #11111a; background: #e4d7ff; }
+.mine-caption { margin-top: 18px; }
+@media (max-width: 730px) {
+  .mine-lab { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .mine-tools { gap: 10px; }
+  .mine-lab > div:first-child { width: min(100%, 310px); margin-inline: auto; }
+  .cue { padding: 12px; }
+  .cue .feedback { min-height: 0; }
+  .next-move { margin-top: 10px; }
+  .mine-caption { margin-top: 12px; }
+  .node b.active { outline-offset: 2px; }
+}
